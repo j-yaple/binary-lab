@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07111c">
-<title>Binario — Bits y Bytes</title>
+<title>Binary — Bits &amp; Bytes</title>
 <style>
   :root{
     --ink:#eaf4ff;
@@ -230,7 +230,7 @@
 
   <!-- mode picker -->
   <section class="screen" id="scr-modes">
-    <h1 id="modesTitle" style="font-size:clamp(24px,6.6vw,34px)">Números</h1>
+    <h1 id="modesTitle" style="font-size:clamp(24px,6.6vw,34px)">Numbers</h1>
     <p class="sub" id="modesSub"></p>
     <div class="modes" id="modeList"></div>
   </section>
@@ -279,9 +279,9 @@
   /* ---------------- difficulty ---------------- */
   var UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   var DIFFS = {
-    easy:   {name:"Fácil",   width:4, hi:15,  opts:4, round:10, rapidMs:60000, letters:UPPER.slice(0,6), words:["CAT","DOG","SUN","HAT","BUS","JAM","PEN","BOX","CUP","MAP","FOX","BUG"]},
+    easy:   {name:"Easy",      width:4, hi:15,  opts:4, round:10, rapidMs:60000, letters:UPPER.slice(0,6), words:["CAT","DOG","SUN","HAT","BUS","JAM","PEN","BOX","CUP","MAP","FOX","BUG"]},
     normal: {name:"Normal",  width:8, hi:63,  opts:4, round:12, rapidMs:50000, letters:UPPER, words:["BIRD","CAKE","FISH","LAMP","MOON","STAR","TREE","WOLF","CLOUD","BREAD","GREEN","HOUSE","MUSIC","PLANT","WATER","TRAIN"]},
-    hard:   {name:"Desafío", width:8, hi:255, opts:5, round:15, rapidMs:40000, letters:UPPER + UPPER.toLowerCase(), words:["binary","signal","switch","cipher","decode","number","pixel","buffer","server","socket","kernel","matrix"]}
+    hard:   {name:"Hard",    width:8, hi:255, opts:5, round:15, rapidMs:40000, letters:UPPER + UPPER.toLowerCase(), words:["binary","signal","switch","cipher","decode","number","pixel","buffer","server","socket","kernel","matrix"]}
   };
   var DIFF_ORDER = ["easy","normal","hard"];
   function D(){ return DIFFS[state.diff] || DIFFS.normal; }
@@ -298,22 +298,22 @@
 
   /* ---------------- content ---------------- */
   var SECTIONS = {
-    numeros: {name:"Números", sub:"Read and build numbers", em:"🔢", modes:["cards","read","build","keys","rapid"]},
-    alfabeto:{name:"El alfabeto", sub:"Every letter has a number", em:"🔤", modes:["cards","read","build","keys","rapid"]},
-    sumar:   {name:"Sumar", sub:"Add in base 2", em:"➕", modes:["cards","read","build","rapid"]},
-    restar:  {name:"Restar", sub:"Take away in base 2", em:"➖", modes:["cards","read","build","rapid"]},
-    descifrar:{name:"Descifrar", sub:"Read a hidden word", em:"🕵️", modes:["cards","read","letters","rapid"]},
-    mezcla:  {name:"Mezcla", sub:"A bit of everything", em:"🎲", modes:["cards","read","build","keys","rapid"]}
+    numeros: {name:"Numbers", sub:"Read and write numbers", em:"🔢", modes:["cards","read","build","keys","rapid"]},
+    alfabeto:{name:"The alphabet", sub:"Every letter has a number", em:"🔤", modes:["cards","read","build","keys","rapid"]},
+    sumar:   {name:"Adding", sub:"Sum in base 2", em:"➕", modes:["cards","read","build","rapid"]},
+    restar:  {name:"Subtracting", sub:"Differences in base 2", em:"➖", modes:["cards","read","build","rapid"]},
+    descifrar:{name:"Decoding", sub:"Read a hidden word", em:"🕵️", modes:["cards","read","letters","rapid"]},
+    mezcla:  {name:"Mixed", sub:"A bit of everything", em:"🎲", modes:["cards","read","build","keys","rapid"]}
   };
   var ORDER = ["numeros","alfabeto","sumar","restar","descifrar","mezcla"];
 
   var MODES = {
-    cards:  {title:"Ver",       desc:"Study the patterns, all in one place."},
-    read:   {title:"Leer",      desc:"Bits in front of you — pick the answer."},
-    build:  {title:"Construir", desc:"Flip the bits until it matches."},
-    keys:   {title:"Escribir",  desc:"Tap out the code with 0 and 1."},
-    letters:{title:"Deletrear", desc:"Tap the letters to spell the word."},
-    rapid:  {title:"Rápido",    desc:"Beat the clock, mixed questions."}
+    cards:  {title:"Review",       desc:"Study the patterns, all in one place."},
+    read:   {title:"Read",      desc:"Bits in front of you — pick the answer."},
+    build:  {title:"Build", desc:"Flip the bits until it matches."},
+    keys:   {title:"Type",  desc:"Tap out the code with 0 and 1."},
+    letters:{title:"Spell", desc:"Tap the letters to spell the word."},
+    rapid:  {title:"Rapid",     desc:"Beat the clock, mixed questions."}
   };
 
   function code(letter){ return letter.charCodeAt(0); }
@@ -361,7 +361,7 @@
   function genNumbers(mode){
     var W = D().width, v = rnd(D().hi + 1);
     if(mode === "build" || mode === "keys"){
-      return {kind:(mode === "keys" ? "keys" : "bits"), kicker:(mode === "keys" ? "Escribe" : "Construye"),
+      return {kind:(mode === "keys" ? "keys" : "bits"), kicker:(mode === "keys" ? "Type it" : "Build it"),
               promptHTML:'<span class="q">' + v + '</span>',
               hint:(mode === "keys"
                 ? "Tap out the " + W + "-bit code for " + v + "."
@@ -372,11 +372,11 @@
     var flip = rnd(2) === 1;
     if(!flip){
       var wrongs = nearNumbers(v, D().opts - 1).map(function(n){ return '<span>' + n + '</span>'; });
-      return choiceQ("¿Qué número es?", bitsHTML(bin(v, W)), '<span>' + v + '</span>', wrongs,
+      return choiceQ("What number is this?", bitsHTML(bin(v, W)), '<span>' + v + '</span>', wrongs,
         bin(v, W) + " = " + v, "Add the place values of the 1s.");
     }
     var bw = binaryOptions(v, W, D().opts - 1).map(function(n){ return '<span class="val">' + bin(n, W) + '</span>'; });
-    return choiceQ("¿Qué bits forman " + v + "?", '<span class="q">' + v + '</span>',
+    return choiceQ("Which bits make " + v + "?", '<span class="q">' + v + '</span>',
       '<span class="val">' + bin(v, W) + '</span>', bw, v + " = " + bin(v, W),
       "Biggest place value that fits, then the rest.");
   }
@@ -385,7 +385,7 @@
   function genAlphabet(mode){
     var letter = pick(D().letters), c = code(letter), W = 8;
     if(mode === "build" || mode === "keys"){
-      return {kind:(mode === "keys" ? "keys" : "bits"), kicker:(mode === "keys" ? "Escribe" : "Construye"),
+      return {kind:(mode === "keys" ? "keys" : "bits"), kicker:(mode === "keys" ? "Type it" : "Build it"),
               promptHTML:'<span class="q">' + letter + '</span>',
               hint:(mode === "keys"
                 ? "Type the 8-bit code for the letter " + letter + "."
@@ -399,11 +399,11 @@
       if(o !== letter && others.indexOf(o) === -1) others.push(o);
     }
     if(rnd(2) === 0){
-      return choiceQ("¿Qué letra es?", bitsHTML(bin(c, W)), '<span>' + letter + '</span>',
+      return choiceQ("Which letter is this?", bitsHTML(bin(c, W)), '<span>' + letter + '</span>',
         others.map(function(o){ return '<span>' + o + '</span>'; }),
         letter + " = " + c + " = " + bin(c, W), "A is 65, then count up the alphabet.");
     }
-    return choiceQ('¿Qué código tiene la "' + letter + '"?', '<span class="q">' + letter + '</span>',
+    return choiceQ('What is the code for "' + letter + '"?', '<span class="q">' + letter + '</span>',
       '<span class="val">' + bin(c, W) + '</span>',
       others.map(function(o){ return '<span class="val">' + bin(code(o), W) + '</span>'; }),
       letter + " = " + c + " = " + bin(c, W), 'Tap "Ver" to see the whole alphabet.');
@@ -424,7 +424,7 @@
     }
     var sum = a + b;
     if(mode === "build"){
-      return {kind:"bits", kicker:"Suma", promptHTML:bitsHTML(bin(a,W)) + '<div class="opline">+</div>' + bitsHTML(bin(b,W)),
+      return {kind:"bits", kicker:"Sum", promptHTML:bitsHTML(bin(a,W)) + '<div class="opline">+</div>' + bitsHTML(bin(b,W)),
               hint:"Add the two rows. Build the total.", target:sum, width:W,
               note: bin(a,W) + " + " + bin(b,W) + " = " + bin(sum,W) + " (" + a + " + " + b + " = " + sum + ")"};
     }
@@ -443,7 +443,7 @@
     }
     var diff = a - b;
     if(mode === "build"){
-      return {kind:"bits", kicker:"Resta", promptHTML:bitsHTML(bin(a,W)) + '<div class="opline">−</div>' + bitsHTML(bin(b,W)),
+      return {kind:"bits", kicker:"Difference", promptHTML:bitsHTML(bin(a,W)) + '<div class="opline">−</div>' + bitsHTML(bin(b,W)),
               hint:"Borrow when the top bit is 0. Build the difference.", target:diff, width:W,
               note: bin(a,W) + " − " + bin(b,W) + " = " + bin(diff,W) + " (" + a + " − " + b + " = " + diff + ")"};
     }
@@ -469,7 +469,7 @@
     }
     html += '</div>';
     if(mode === "letters"){
-      return {kind:"letters", kicker:"Deletrea",
+      return {kind:"letters", kicker:"Spell it",
               promptHTML:'<span class="hintline">Eight bits make one letter. Spell the word, one letter at a time.</span>',
               word:word, groups:groups, note: word + " = " + groups.join(" ")};
     }
@@ -480,7 +480,7 @@
       if(w !== word && others.indexOf(w) === -1) others.push(w);
       guard++;
     }
-    return choiceQ("Descifra la palabra", html, '<span>' + word + '</span>',
+    return choiceQ("Decode the word", html, '<span>' + word + '</span>',
       others.map(function(w){ return '<span>' + w + '</span>'; }),
       word + " = " + groups.join(" "), "Each group of 8 bits is one letter.");
   }
@@ -598,7 +598,7 @@
     $("diffName").textContent = D().name;
     $("diffBtn").setAttribute("data-d", state.diff);
     if($("diffFoot")){
-      $("diffFoot").textContent = "Nivel " + D().name + " · " +
+      $("diffFoot").textContent = "Level " + D().name + " · " +
         (D().width === 4 ? "4-bit numbers up to " : "8-bit numbers up to ") + D().hi +
         " · " + D().round + " questions · tap the level chip to change";
     }
@@ -825,7 +825,7 @@
   function feedback(ok, text){
     var v = $("verdict");
     v.className = "verdict " + (ok ? "ok" : "no");
-    v.textContent = (ok ? "✓ " : "✕ ") + (text || (ok ? "¡Sí!" : ""));
+    v.textContent = (ok ? "✓ " : "✕ ") + (text || (ok ? "Nice!" : ""));
   }
 
   function solved(firstTry){
@@ -857,9 +857,9 @@
     else if(pct >= 70) msg = "solid — " + pct + "% first try";
     else msg = "keep going — " + pct + "% first try";
     $("doneBox").innerHTML = '<div class="big">' + state.score + '</div><div class="msg">' + msg + '</div>' +
-      '<div class="msg" style="font-size:13px">Mejor: ' + state.best + '</div>' +
-      '<div class="btns"><button class="btn primary" id="againBtn">Otra vez</button>' +
-      '<button class="btn" id="menuBtn">Otra sección</button></div>';
+      '<div class="msg" style="font-size:13px">Best: ' + state.best + '</div>' +
+      '<div class="btns"><button class="btn primary" id="againBtn">Play again</button>' +
+      '<button class="btn" id="menuBtn">Another section</button></div>';
     $("againBtn").onclick = function(){ startGame(state.mode); };
     $("menuBtn").onclick = function(){ renderHome(); show("scr-home"); };
     show("scr-done");
